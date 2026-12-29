@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Task Manager</h1>
+      <p>Organize your tasks easily with priority filters and search</p>
+    </header>
+
+    <!-- Summary Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="num" id="statTotal">0</div>
+        <div class="label">Total Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="num high-num" id="statHigh">0</div>
+        <div class="label">High Priority</div>
+      </div>
+      <div class="stat-card">
+        <div class="num medium-num" id="statMedium">0</div>
+        <div class="label">Medium Priority</div>
+      </div>
+      <div class="stat-card">
+        <div class="num low-num" id="statLow">0</div>
+        <div class="label">Low Priority</div>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="card">
+      <h2 id="formHeading">Add New Task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="editTaskId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="taskTitle">Task Title <span class="required">*</span></label>
+            <input type="text" id="taskTitle" placeholder="e.g., Complete JavaScript project" />
+          </div>
+
+          <div class="form-group">
+            <label for="taskDueDate">Due Date <span class="required">*</span></label>
+            <input type="date" id="taskDueDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" placeholder="Add task details (optional)..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">Add Task</button>
+          <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Filter, Search & Task List -->
+    <div class="card">
+      <h2>Your Tasks</h2>
+
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by title or description..." />
+        </div>
+        <select id="priorityFilter" class="filter-select">
+          <option value="all">All Priorities</option>
+          <option value="high">High Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
